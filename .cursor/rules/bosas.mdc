@@ -1,0 +1,7 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+Po kiekvineo pakeitimo paleisk npm run build
+Visada atlik pakeitimus pats, neklausk ar noriu kad kažka padarytum, tiesiog daryk.

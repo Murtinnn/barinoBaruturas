@@ -1,97 +1,85 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Barino Lituano
 
-# Getting Started
+Vartotojų vertinimo ir klausimynų sistema su Firebase backend'u.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Funkcionalumas
 
-## Step 1: Start Metro
+- **Vartotojų registracija ir prisijungimas** - Firebase Authentication
+- **Vartotojų reitingų lentelė** - rodo visus vartotojus su jų taškais ir įvertinimais
+- **Klausimynų sistema** - vartotojai gali atsakyti į klausimus ir gauti taškus
+- **Vartotojų vertinimas** - vartotojai gali vertinti vienas kitą pagal kriterijus
+- **Admin panelė** - klausimynų ir vertinimo kriterijų kūrimas
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Technologijos
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **Frontend**: React, React Router, TailwindCSS
+- **Backend**: Firebase (Authentication, Firestore)
+- **Build**: Webpack
 
-```sh
-# Using npm
-npm start
+## Instaliavimas ir paleidimas
 
-# OR using Yarn
-yarn start
+### 1. Įdiegti dependencies
+```bash
+npm install
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+### 2. Sukurti admin vartotoją
+```bash
+node create-admin.js
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+### 3. Paleisti development server'į
+```bash
+npm run dev
 ```
 
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
+### 4. Sukurti production build
+```bash
+npm run build
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## Firebase konfigūracija
 
-```sh
-# Using npm
-npm run ios
+Projektas naudoja Firebase servisus:
+- **Authentication** - vartotojų registracija ir prisijungimas
+- **Firestore** - duomenų saugojimas
 
-# OR using Yarn
-yarn ios
-```
+Firebase konfigūracija yra `src/firebase.js` faile.
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Duomenų struktūra
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### Kolekcijos Firestore:
 
-## Step 3: Modify your app
+1. **users** - vartotojų informacija
+   - uid, email, displayName, points, role, createdAt, totalQuizzesTaken, totalRatingsReceived, averageRating
 
-Now that you have successfully run the app, let's make changes!
+2. **quizzes** - klausimynai
+   - title, description, pointsPerQuestion, questions[], createdAt, createdBy
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+3. **userQuizzes** - vartotojų klausimynų rezultatai
+   - userId, quizId, answers, correctAnswers, totalQuestions, score, pointsEarned, completedAt
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+4. **ratingCriteria** - vertinimo kriterijai
+   - name, description, createdAt, createdBy
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+5. **userRatings** - vartotojų vertinimai
+   - raterId, ratedUserId, ratings, averageRating, comment, createdAt
 
-## Congratulations! :tada:
+## Admin vartotojas
 
-You've successfully run and modified your React Native App. :partying_face:
+Sukurtas admin vartotojas:
+- **El. paštas**: admin@barino.baruturas.lt
+- **Slaptažodis**: admin123456
 
-### Now what?
+Admin vartotojas gali:
+- Kurti ir trinti klausimynus
+- Kurti ir trinti vertinimo kriterijus
+- Matyti admin panelę
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## Nginx konfigūracija
 
-# Troubleshooting
+Projektas konfigūruotas būti pasiekiamas adresu `barino.baruturas.lt` per nginx.
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## Licencija
 
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Privatus projektas.

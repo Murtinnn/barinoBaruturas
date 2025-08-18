@@ -1,0 +1,4 @@
+[core]
+    pager = cat
+[log]
+    oneline = true

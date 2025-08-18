@@ -24,11 +24,13 @@ fi
 # Patikrinti ar yra CocoaPods
 if ! command -v pod &> /dev/null; then
     echo "📦 Įdiegiamas CocoaPods..."
-    # Bandyti per Homebrew (geriau nei gem)
+    # Visada naudoti Homebrew (be sudo)
     if command -v brew &> /dev/null; then
         brew install cocoapods
     else
-        sudo gem install cocoapods
+        echo "❌ Homebrew nerastas. Įdiekite Homebrew pirmiau:"
+        echo "/bin/bash -c \"\$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
+        exit 1
     fi
 fi
 

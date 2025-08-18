@@ -9,11 +9,26 @@ if [[ "$OSTYPE" != "darwin"* ]]; then
     exit 1
 fi
 
+echo "0️⃣ Tikriname ir taisome Homebrew permissions..."
+
+# Pataisyti Homebrew permissions jei reikia
+if [ -d "/opt/homebrew" ]; then
+    if [ ! -w "/opt/homebrew" ]; then
+        echo "🔧 Taisome Homebrew permissions..."
+        echo "⚠️  Homebrew permissions problema. Paleiskite:"
+        echo "sudo chown -R \$(whoami) /opt/homebrew"
+        echo "Tada paleiskite script'ą iš naujo."
+        exit 1
+        chmod u+w /opt/homebrew /opt/homebrew/Cellar /opt/homebrew/Frameworks /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/opt /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var 2>/dev/null || true
+        echo "✅ Homebrew permissions pataisyti"
+    fi
+fi
+
 echo "1️⃣ Šaliname seną CocoaPods..."
 
-# Pašalinti seną CocoaPods
-if command -v gem &> /dev/null; then
-    sudo gem uninstall cocoapods --all
+# Pašalinti seną CocoaPods (tik per Homebrew)
+if command -v brew &> /dev/null; then
+    brew uninstall --ignore-dependencies cocoapods 2>/dev/null || true
 fi
 
 if command -v brew &> /dev/null; then
@@ -30,7 +45,25 @@ echo "3️⃣ Įdiegiame CocoaPods per Homebrew..."
 
 # Įdiegti per Homebrew (stabiliau nei gem)
 if command -v brew &> /dev/null; then
+    # Pabandyti per Homebrew
     brew install cocoapods
+    
+    # Jei vis dar neveikia - pabandyti per gem su naujesnėmis versijomis
+    if ! pod --version &> /dev/null; then
+        echo "⚠️  Homebrew versija neveikia, bandome per gem..."
+        
+        # Atnaujinti Ruby ir gems
+        echo "📦 Atnaujinamas Ruby ir gems..."
+        if command -v brew &> /dev/null; then
+            brew install ruby
+            # Naudoti brew Ruby
+            export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+        fi
+        
+        # Įdiegti per Homebrew Ruby (be sudo)
+        gem install activesupport -v '~> 7.1.0'
+        gem install cocoapods
+    fi
 else
     echo "❌ Homebrew nerastas. Įdiekite Homebrew pirmiau:"
     echo "/bin/bash -c \"\$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
@@ -44,10 +77,12 @@ if pod --version; then
     echo "✅ CocoaPods sėkmingai įdiegtas!"
     pod --version
 else
-    echo "❌ Vis dar yra problemų. Bandome per gem..."
-    
-    # Pabandyti per gem
-    sudo gem install cocoapods
+    echo "❌ Vis dar yra problemų. Pabandykite:"
+    echo "1. Įsitikinkite kad Homebrew permissions tvarkingi"
+    echo "2. Arba naudokite Homebrew Ruby:"
+    echo "   brew install ruby"
+    echo "   export PATH=\"/opt/homebrew/opt/ruby/bin:\$PATH\""
+    echo "   gem install cocoapods"
     
     if pod --version; then
         echo "✅ CocoaPods veikia per gem!"

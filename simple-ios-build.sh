@@ -87,9 +87,7 @@ if [ ! -f "eas.json" ]; then
       "distribution": "internal"
     },
     "production": {
-      "ios": {
-        "buildType": "release"
-      }
+      "distribution": "store"
     }
   },
   "submit": {

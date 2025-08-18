@@ -1,5 +1,15 @@
 # iOS TestFlight Setup - Barino Baruturas
 
+## ⚠️ KLAIDOS IŠSPRĘSTOS!
+
+Jei gavote šias klaidas:
+```
+Unable to open base configuration reference file 'Pods-barinoBaruturas.release.xcconfig'
+Signing for "barinoBaruturas" requires a development team
+```
+
+**✅ Sprendimas paruoštas!** Naudokite naują automatinį setup procesą žemiau.
+
 ## 🎯 Kas padaryta
 
 ✅ **Bundle Identifier pakeistas**: `com.barinobaruturas.app`  
@@ -13,6 +23,25 @@
 2. **Pasirinkite**: `File` → `Open`  
 3. **Eikite į**: `/var/www/barino-baruturas.lt/barinoBaruturas/ios/`
 4. **Atidarykite**: `barinoBaruturas.xcworkspace` (NE .xcodeproj!)
+
+## 🚀 NAUJAS AUTOMATINIS SETUP
+
+### 1. Paruošti Mac aplinka (VIENA KOMANDA!)
+```bash
+./mac-setup.sh
+```
+
+Šis script'as automatiškai:
+- ✅ Įdiegs CocoaPods
+- ✅ Įdiegs npm dependencies  
+- ✅ Įdiegs iOS pods
+- ✅ Konfigūruos development team
+- ✅ Pataisys visas build klaidas
+
+### 2. Paleisti build
+```bash
+./ios-build.sh
+```
 
 ## 🚀 TestFlight paleidimo žingsniai
 

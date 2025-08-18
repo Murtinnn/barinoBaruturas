@@ -24,7 +24,30 @@ fi
 # Patikrinti ar yra CocoaPods
 if ! command -v pod &> /dev/null; then
     echo "📦 Įdiegiamas CocoaPods..."
-    sudo gem install cocoapods
+    # Bandyti per Homebrew (geriau nei gem)
+    if command -v brew &> /dev/null; then
+        brew install cocoapods
+    else
+        sudo gem install cocoapods
+    fi
+fi
+
+# Patikrinti CocoaPods veikimą ir pabandyti sutvarkyti Ruby problemas
+echo "🔧 Tikriname CocoaPods konfigūraciją..."
+if ! pod --version &> /dev/null; then
+    echo "⚠️  CocoaPods Ruby klaida. Bandome sutvarkyti..."
+    
+    # Pabandyti reinstall per Homebrew
+    if command -v brew &> /dev/null; then
+        echo "📦 Reinstalling CocoaPods per Homebrew..."
+        brew uninstall --ignore-dependencies cocoapods
+        brew install cocoapods
+    else
+        # Pabandyti atnaujinti gem
+        echo "📦 Atnaujinamas Ruby ir gems..."
+        sudo gem update --system
+        sudo gem install cocoapods
+    fi
 fi
 
 # Patikrinti ar yra Xcode command line tools
@@ -37,7 +60,7 @@ fi
 
 # Įdiegti npm dependencies
 echo "📦 Įdiegiami npm dependencies..."
-npm install
+npm install --legacy-peer-deps
 
 # Įdiegti iOS dependencies
 echo "📦 Įdiegiami iOS dependencies..."

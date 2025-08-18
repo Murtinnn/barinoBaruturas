@@ -32,15 +32,39 @@ Signing for "barinoBaruturas" requires a development team
 ```
 
 Šis script'as automatiškai:
-- ✅ Įdiegs CocoaPods
-- ✅ Įdiegs npm dependencies  
+- ✅ Įdiegs CocoaPods per Homebrew (stabiliau)
+- ✅ Įdiegs npm dependencies su --legacy-peer-deps
+- ✅ Išspręs Ruby/CocoaPods klaidas
 - ✅ Įdiegs iOS pods
 - ✅ Konfigūruos development team
 - ✅ Pataisys visas build klaidas
 
-### 2. Paleisti build
+### 2. Jei CocoaPods vis dar neveikia:
+```bash
+./fix-cocoapods.sh
+```
+
+### 3. Paleisti build
 ```bash
 ./ios-build.sh
+```
+
+## 🆘 Problemų sprendimas
+
+### NPM Dependencies klaidos:
+```bash
+npm install --legacy-peer-deps
+```
+
+### CocoaPods Ruby klaidos:
+```bash
+./fix-cocoapods.sh
+```
+arba rankiniu būdu:
+```bash
+brew uninstall cocoapods
+brew install cocoapods
+cd ios && pod install
 ```
 
 ## 🚀 TestFlight paleidimo žingsniai

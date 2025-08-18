@@ -37,11 +37,21 @@ fi
 # Patikrinti ar yra Pods direktorija
 if [ ! -d "Pods" ]; then
     echo "📦 Įdiegiami CocoaPods dependencies..."
+    
+    # Pabandyti sutvarkyti CocoaPods jei yra Ruby klaida
+    if ! pod --version &> /dev/null; then
+        echo "⚠️  CocoaPods klaida. Bandome sutvarkyti..."
+        if command -v brew &> /dev/null; then
+            brew reinstall cocoapods
+        fi
+    fi
+    
     pod install
     if [ $? -ne 0 ]; then
         echo "❌ Nepavyko įdiegti CocoaPods dependencies."
         echo "📋 Bandykite rankiniu būdu:"
         echo "   cd ios && pod install"
+        echo "   arba: brew reinstall cocoapods && pod install"
         exit 1
     fi
 fi
